@@ -461,5 +461,62 @@
         <section class="glass-card content-card">
             <div class="header-center">
                 <div class="top-badge">🔓 Unlocked Content</div>
-                <!-- EDIT YOUR HEADING BELOW -->
-                <h1 class="page-title">Your Title Here</h1>
+                <h1 class="page-title">aayan</h1>
+            </div>
+
+            <div id="customTextContent" class="text-display-box">iamaayanandilikecutebeautifulgurlsandsamugangsterisgay</div>
+
+            <div class="action-bar">
+                <button type="button" id="copyBtn" class="primary-btn" onclick="copyPageText()">📋 Copy Text</button>
+                <button type="button" class="secondary-btn" onclick="relockPage()">🔒 Lock Page</button>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer-wrap">
+            <div class="signature-pill">
+                <span>🛡️ Protected Page • <strong>Aayan</strong></span>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Permanent Password Lock Logic (Password: iamaayan)
+        (function initLock() {
+            const PASS = "iamaayan";
+            const STORAGE_KEY = "aayan_page_unlocked_forever";
+
+            const screen = document.getElementById("lockScreen");
+            const input = document.getElementById("lockPassword");
+            const error = document.getElementById("lockError");
+            const card = document.getElementById("lockCard");
+
+            if (localStorage.getItem(STORAGE_KEY) === "true") {
+                screen.style.display = "none";
+                return;
+            }
+
+            window.checkLockPassword = function() {
+                if (input.value === PASS) {
+                    localStorage.setItem(STORAGE_KEY, "true");
+                    screen.style.display = "none";
+                    window.playTone(660);
+                } else {
+                    error.textContent = "Wrong password! Try again.";
+                    card.classList.remove("shake");
+                    void card.offsetWidth;
+                    card.classList.add("shake");
+                    input.value = "";
+                    input.focus();
+                    window.playTone(220);
+                }
+            };
+
+            input.addEventListener("keydown", function(e) {
+                if (e.key === "Enter") window.checkLockPassword();
+            });
+        })();
+    </script>
+</body>
+</html>
